@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get('view');var s=null;try{s=localStorage.getItem('kule_view');}catch(e){}var v=null;if(q==='pc'||q==='mobile'){v=q;try{localStorage.setItem('kule_view',q);}catch(e){}}else if(s==='pc'||s==='mobile'){v=s;}if(!v){v=(window.matchMedia&&matchMedia('(max-width: 900px) and (orientation: landscape)').matches)?'mobile':'pc';}document.documentElement.dataset.view=v;}catch(e){document.documentElement.dataset.view='pc';}})();
+</script>
 <title>Kule Savunma</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -423,6 +426,285 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
 @media (max-width: 820px) and (orientation: portrait) {
   .hero-tab-layout, .forge-tab-layout { grid-template-columns: 1fr; overflow-y: auto; }
 }
+/* Telefon landscape: yan-yana qalır (portrait-dəki kimi üst-üstə yıxılmır), dar sütunla */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero-tab-layout, .forge-tab-layout { grid-template-columns: minmax(280px, 340px) 1fr; gap: 8px; }
+  .hero-doll-arena, .hero-main-block { padding: 8px 6px; min-height: 0; }
+  .hero-stats-strip { grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 4px 6px; }
+  .hero-stat-cell .lbl { font-size: clamp(7px, 1.6vw, 9px); }
+  .hero-stat-cell .val { font-size: clamp(10px, 2.4vw, 13px); }
+}
+
+/* =====================================================================
+   MOBİL REJİM (data-view="mobile") — telefon landscape üçün tam ölçü sistemi
+   PC rejimi (data-view="pc") yuxarıdakı standart ölçülərlə qalır.
+   ?view=mobile / ?view=pc ilə hər cihazda hər rejimi test etmək olar.
+   ===================================================================== */
+html[data-view="mobile"] body { font-size: 13px; }
+html[data-view="mobile"] .menu-header-bar {
+  height: 40px; padding: 4px 8px;
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+}
+html[data-view="mobile"] .player-avatar { width: 28px; height: 28px; font-size: 15px; }
+html[data-view="mobile"] .player-title { font-size: 12px; }
+html[data-view="mobile"] .player-sub { font-size: 10px; }
+html[data-view="mobile"] .header-currencies { gap: 6px; }
+html[data-view="mobile"] .cur-pill { font-size: 13px; padding: 2px 8px; }
+html[data-view="mobile"] #menuMusicToggleBtn,
+html[data-view="mobile"] #viewModeToggleBtn { font-size: 10px !important; padding: 3px 7px !important; }
+html[data-view="mobile"] .menu-view-area {
+  padding: 6px 8px;
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+  touch-action: pan-y;
+}
+html[data-view="mobile"] .tab-page { gap: 8px; }
+html[data-view="mobile"] .menu-bottom-nav {
+  height: 48px; padding: 3px 6px; gap: 4px;
+  padding-bottom: max(3px, env(safe-area-inset-bottom));
+}
+html[data-view="mobile"] .nav-tab-btn { font-size: 11px; }
+html[data-view="mobile"] .nav-tab-btn .tab-icon { font-size: 16px; }
+
+/* Mobil: Qəhrəman */
+html[data-view="mobile"] .hero-tab-layout,
+html[data-view="mobile"] .forge-tab-layout { grid-template-columns: minmax(280px, 320px) 1fr; gap: 6px; }
+html[data-view="mobile"] .hero-doll-arena,
+html[data-view="mobile"] .hero-main-block { padding: 6px; min-height: 0; border-radius: 10px; }
+html[data-view="mobile"] .hero-flank-col { width: clamp(48px, 12vw, 64px); gap: 3px; }
+html[data-view="mobile"] .hero-flank-col.left { margin-right: 4px; }
+html[data-view="mobile"] .hero-flank-col.right { margin-left: 4px; }
+html[data-view="mobile"] .hero-gear-socket { min-height: 34px; padding: 2px 1px; border-radius: 6px; }
+html[data-view="mobile"] .hero-gear-socket .socket-type { display: none; }
+html[data-view="mobile"] .hero-gear-socket .socket-tier-tag { font-size: 7px; padding: 0 4px; }
+html[data-view="mobile"] .hero-gear-socket .socket-icon { font-size: clamp(16px, 4.5vw, 20px); }
+html[data-view="mobile"] .hero-canvas-frame { width: clamp(90px, 30dvh, 150px); height: clamp(110px, 38dvh, 160px); }
+html[data-view="mobile"] .hero-stats-strip { grid-template-columns: repeat(8, 1fr); gap: 3px; padding: 4px; }
+html[data-view="mobile"] .hero-stat-cell .lbl { font-size: 7px; }
+html[data-view="mobile"] .hero-stat-cell .val { font-size: 10px; }
+
+/* Mobil: Çanta / Forge / Sandıq / Bacarıqlar */
+html[data-view="mobile"] .inventory-panel { padding: 6px; gap: 6px; border-radius: 8px; }
+html[data-view="mobile"] .inventory-header { font-size: 12px; padding-bottom: 4px; }
+html[data-view="mobile"] .rpg-inv-grid {
+  grid-template-columns: repeat(auto-fill, minmax(clamp(52px, 13vw, 72px), 1fr));
+  gap: 5px; max-height: calc(100dvh - 190px);
+}
+html[data-view="mobile"] .rpg-inv-slot { aspect-ratio: auto; height: 64px; min-height: 0; padding: 2px; border-radius: 6px; overflow: hidden; }
+html[data-view="mobile"] .rpg-inv-slot .slot-ico { font-size: 20px; }
+html[data-view="mobile"] .rpg-inv-slot .slot-title { font-size: 9px; }
+html[data-view="mobile"] .rpg-inv-slot .slot-sub { font-size: 8px; }
+html[data-view="mobile"] .forge-anvil-panel { padding: 8px; gap: 8px; }
+html[data-view="mobile"] .forge-slot { width: 56px; height: 56px; }
+html[data-view="mobile"] .forge-result-slot { width: 64px; height: 64px; }
+html[data-view="mobile"] .forge-btn { font-size: 13px; padding: 8px 14px; }
+
+/* Mobil v2: hero/forge panel kilidi — səhifə yox, yalnız çanta scroll olur */
+html[data-view="mobile"] .hero-showcase-panel {
+  padding: 6px; gap: 6px; height: 100%; min-height: 0; overflow: hidden;
+}
+html[data-view="mobile"] .hero-title-badge { font-size: 11px; margin-top: 0; }
+html[data-view="mobile"] .hero-showcase-panel .hero-doll-arena { flex: 1 1 auto; min-height: 0; }
+html[data-view="mobile"] .inventory-panel { height: 100%; min-height: 0; }
+html[data-view="mobile"] .inventory-panel .rpg-inv-grid { flex: 1 1 auto; min-height: 0; }
+html[data-view="mobile"] .rpg-inv-slot.locked-slot { grid-column: span 1; flex-direction: column; text-align: center; }
+html[data-view="mobile"] .rpg-inv-slot.locked-slot .lock-info { text-align: center; align-items: center; }
+
+/* Mobil v2: Sandıq / Bacarıqlar ortalama */
+html[data-view="mobile"] .chests-grid,
+html[data-view="mobile"] .talents-grid {
+  justify-content: center; justify-items: center;
+  width: 100%; margin: 0 auto;
+}
+html[data-view="mobile"] .chest-card,
+html[data-view="mobile"] .talent-card { width: 100%; max-width: 280px; }
+html[data-view="mobile"] #tabChests > div:last-child { flex-wrap: wrap; gap: 6px; }
+html[data-view="mobile"] .chests-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+html[data-view="mobile"] .chest-card { padding: 8px; gap: 5px; }
+html[data-view="mobile"] .chest-ico { font-size: 30px; }
+html[data-view="mobile"] .chest-title { font-size: 13px; }
+html[data-view="mobile"] .chest-desc { font-size: 11px; min-height: 0; }
+html[data-view="mobile"] .chest-btn { font-size: 12px; padding: 6px; }
+html[data-view="mobile"] .talents-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px; }
+html[data-view="mobile"] .talent-card { padding: 6px 8px; gap: 6px; }
+html[data-view="mobile"] .talent-icon { font-size: 20px; }
+html[data-view="mobile"] .talent-name { font-size: 12px; }
+html[data-view="mobile"] .talent-stat { font-size: 11px; }
+html[data-view="mobile"] .talent-desc { font-size: 10px; }
+html[data-view="mobile"] .raid-stage-banner { padding: 10px; gap: 8px; margin-top: 4px; }
+html[data-view="mobile"] .raid-stage-subtitle { font-size: 12px; }
+html[data-view="mobile"] .raid-stats-row { gap: 8px; }
+html[data-view="mobile"] .raid-stat-box { padding: 4px 10px; }
+html[data-view="mobile"] .raid-stat-val { font-size: 16px; }
+html[data-view="mobile"] .raid-stat-lbl { font-size: 10px; }
+html[data-view="mobile"] .big-start-raid-btn { padding: 10px 20px; max-width: 320px; }
+html[data-view="mobile"] .big-start-raid-btn .sub { font-size: 11px; }
+
+/* --- MOBİL: ümumi (bütün ekranlar) --- */
+html[data-view="mobile"] .wrap,
+html[data-view="mobile"] #mainMenu,
+html[data-view="mobile"] #gameArea { width: 100dvw; height: 100dvh; }
+html[data-view="mobile"] .coin-icon { width: 14px; height: 14px; }
+html[data-view="mobile"] .coin-icon.gem { width: 12px; height: 12px; }
+html[data-view="mobile"] button { min-height: 36px; }
+html[data-view="mobile"] .tab-page > div:first-child { font-size: 13px !important; padding-bottom: 4px !important; }
+html[data-view="mobile"] .talents-header-note { font-size: 11px; flex-wrap: wrap; gap: 4px; padding: 2px 4px; }
+html[data-view="mobile"] .talents-header-note span:first-child { font-size: 13px !important; }
+html[data-view="mobile"] #tabChests > div:last-child { padding: 6px !important; }
+html[data-view="mobile"] #tabChests > div:last-child div div:first-child { font-size: 12px !important; }
+html[data-view="mobile"] #tabChests > div:last-child div div:last-child { font-size: 11px !important; }
+html[data-view="mobile"] .forge-anvil-panel > div:first-child { font-size: 13px !important; }
+html[data-view="mobile"] .forge-anvil-panel > div:nth-child(2) { font-size: 11px !important; }
+html[data-view="mobile"] .forge-slot span:first-child,
+html[data-view="mobile"] .forge-result-slot span:first-child { font-size: 18px !important; }
+html[data-view="mobile"] .forge-slot span:last-child,
+html[data-view="mobile"] .forge-result-slot span:last-child { font-size: 8px !important; }
+html[data-view="mobile"] #forgeStatusNotice { font-size: 10px !important; }
+html[data-view="mobile"] .rpg-inv-slot.locked-slot .lock-title { font-size: 11px; }
+html[data-view="mobile"] .rpg-inv-slot.locked-slot .lock-cost { font-size: 10px; }
+html[data-view="mobile"] .rpg-inv-slot.locked-slot .lock-icon { font-size: 18px; }
+html[data-view="mobile"] #testGrantAllBtn { min-height: 28px; font-size: 10px !important; padding: 2px 6px !important; }
+
+/* --- MOBİL: oyun HUD --- */
+.hint {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  z-index: 40; pointer-events: none; text-align: center;
+  font-size: 12px; color: var(--steel);
+  background: rgba(10, 7, 14, 0.72); border: 1px solid var(--line);
+  border-radius: 14px; padding: 4px 12px; max-width: 92%;
+}
+html[data-view="mobile"] .mobile-game-hud {
+  top: max(6px, env(safe-area-inset-top));
+  left: max(6px, env(safe-area-inset-left));
+  right: max(6px, env(safe-area-inset-right));
+  gap: 6px;
+}
+html[data-view="mobile"] .hud-group { gap: 4px; }
+html[data-view="mobile"] .hud-group:first-child { max-width: 68%; }
+html[data-view="mobile"] .hud-pill-btn,
+html[data-view="mobile"] .hud-action-btn {
+  font-size: 11px; padding: 4px 8px; border-width: 1.5px; min-height: 32px;
+}
+html[data-view="mobile"] .hud-action-btn.menu { font-size: 15px; padding: 3px 9px; }
+html[data-view="mobile"] .hud-stat-pill,
+html[data-view="mobile"] .hud-hp-pill {
+  font-size: 11px; padding: 3px 7px; border-width: 1.5px; gap: 4px;
+}
+html[data-view="mobile"] .hpbar-mini { width: 38px; height: 8px; }
+html[data-view="mobile"] .hint { font-size: 10px; bottom: 6px; padding: 3px 8px; }
+
+/* --- Toxunma idarəetməsi (analog joystick + düymələr) --- */
+#touchControls {
+  display: none;
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 45; /* HUD (50) altında qalır ki, sol üst düymələr işləsin */
+}
+html[data-view="mobile"] #touchControls { display: block; }
+@media (pointer: coarse) { #touchControls { display: block; } }
+#joyZone {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  z-index: 1;
+}
+#joystickBase {
+  position: absolute;
+  left: 0; top: 0;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(16, 11, 24, 0.45);
+  border: 2px solid rgba(255,255,255,0.35);
+  pointer-events: none;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  z-index: 2;
+}
+#joystickBase.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+#joystickKnob {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: rgba(242, 190, 92, 0.75);
+  border: 2px solid rgba(255,255,255,0.7);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+#touchButtons {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex; align-items: flex-end; gap: 12px;
+  pointer-events: none;
+  z-index: 3;
+}
+#attackBtn, #jumpBtn {
+  pointer-events: auto;
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  font-size: 32px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(184, 61, 71, 0.65);
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #fff;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+}
+#jumpBtn {
+  width: 60px; height: 60px; font-size: 26px;
+  background: rgba(38, 84, 124, 0.65);
+}
+#attackBtn.pressed, #jumpBtn.pressed {
+  transform: scale(0.92);
+  filter: brightness(1.35);
+}
+
+/* --- MOBİL: modallar (raid upgrade / parametrlər / game over) --- */
+html[data-view="mobile"] .game-modal-overlay { padding: 8px; }
+html[data-view="mobile"] .game-modal-panel {
+  padding: 10px 12px; gap: 8px; border-width: 2px; border-radius: 10px;
+  max-width: min(520px, 96dvw) !important;
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+}
+html[data-view="mobile"] .game-modal-title { font-size: 15px; padding-bottom: 5px; }
+html[data-view="mobile"] .game-modal-title span:last-child { font-size: 12px !important; }
+html[data-view="mobile"] .raid-up-list { max-height: none; overflow: visible; gap: 5px; }
+html[data-view="mobile"] .raid-up-row { padding: 5px 8px; gap: 6px; }
+html[data-view="mobile"] .raid-up-name { font-size: 12px; }
+html[data-view="mobile"] .raid-up-effect { font-size: 10px; }
+html[data-view="mobile"] .raid-up-btn { font-size: 11px; padding: 3px 7px; min-height: 30px; }
+html[data-view="mobile"] .modal-close-btn { font-size: 13px; padding: 7px; min-height: 36px; }
+html[data-view="mobile"] .game-modal-panel .btn {
+  font-size: 13px !important; padding: 8px 10px !important; min-height: 36px;
+}
+html[data-view="mobile"] #overText { font-size: 13px !important; line-height: 1.35 !important; padding: 4px 0 !important; }
+html[data-view="mobile"] #overText div { font-size: 14px !important; margin-bottom: 4px !important; margin-top: 6px !important; gap: 8px !important; }
+html[data-view="mobile"] #overOv .game-modal-panel > div:last-child { gap: 8px !important; margin-top: 4px !important; }
+html[data-view="mobile"] #settingsModal .game-modal-panel > div:last-child { gap: 6px !important; }
+
+/* Kiçik portrait (guard ekranı) */
+@media (max-width: 900px) and (orientation: portrait) {
+  #orientationGuard { padding: 14px; }
+  .orient-phone-box { width: 60px; height: 60px; margin-bottom: 12px; }
+  .orient-phone-icon { font-size: 40px; }
+  .orient-title { font-size: 18px; margin-bottom: 8px; }
+  .orient-desc { font-size: 13px; max-width: 300px; margin-bottom: 14px; }
+  .orient-action-btn { font-size: 13px; padding: 9px 18px; }
+}
 
 /* =====================================================================
    MƏCBURİ YAN (LANDSCAPE) ORIENTATION QORUYUCUSU
@@ -523,70 +805,140 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
   position: relative;
   box-shadow: 0 4px 16px rgba(0,0,0,0.4);
 }
-.hero-doll-arena {
+/* Qəhrəman Mərhələsi (Showcase Panel) */
+.hero-showcase-panel {
+  background: #171122;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* Ümumi Qəhrəman Bloku (Hero Character Stage & Sockets) */
+.hero-doll-arena, .hero-main-block {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
   flex: 1;
-  min-height: 220px;
+  min-height: 242px;
+  position: relative;
+  background: radial-gradient(circle at 50% 55%, rgba(242, 190, 92, 0.14), rgba(16, 11, 24, 0.96) 74%), #130d1e;
+  border: 2px solid rgba(242, 190, 92, 0.45);
+  border-radius: 14px;
+  padding: 16px 14px;
+  box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.88), 0 0 16px rgba(242, 190, 92, 0.15);
+  overflow: hidden;
 }
 
-/* Cəngavərin Ətrafındakı Təchizat Sütunları (Sol & Sağ) */
+/* Cəngavərin Ətrafındakı Təchizat Sütunları (Kompakt Variant A — landscape/telefon üçün) */
 .hero-flank-col {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  width: 105px;
+  justify-content: flex-start;
+  gap: 6px;
+  width: clamp(56px, 14vw, 84px);
   flex: none;
+  z-index: 2;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+.hero-flank-col.left {
+  margin-left: 2px;
+  margin-right: 8px;
+}
+.hero-flank-col.right {
+  margin-left: 8px;
+  margin-right: 2px;
 }
 .hero-gear-socket {
-  background: #100b18;
+  background: rgba(16, 11, 24, 0.92);
+  backdrop-filter: blur(4px);
   border: 2px solid var(--line);
-  border-radius: 10px;
-  padding: 6px;
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  padding: 4px 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2px;
+  gap: 1px;
   position: relative;
-  transition: all 0.2s;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.25, 1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.65);
+  cursor: default;
+  min-height: 44px;
+  justify-content: center;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
-.hero-gear-socket.weapon { border-color: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
+.hero-gear-socket:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.8);
+}
+.hero-gear-socket.weapon { border-color: var(--gold); box-shadow: 0 0 8px var(--gold-glow); }
 .hero-gear-socket.armor  { border-color: #40c4ff; }
 .hero-gear-socket.helmet { border-color: #ffd740; }
 .hero-gear-socket.ring   { border-color: #b388ff; }
+.hero-gear-socket.necklace { border-color: #f48fb1; }
+.hero-gear-socket.gloves { border-color: #ffab91; }
+.hero-gear-socket.boots { border-color: #a5d6a7; }
+.hero-gear-socket.belt { border-color: #ffe082; }
+.hero-gear-socket.cloak { border-color: #80deea; }
+.hero-gear-socket.torch { border-color: #ff7043; box-shadow: 0 0 8px rgba(255,112,67,0.5); }
 
 .hero-gear-socket .socket-type {
-  font-size: 10px;
+  font-size: clamp(7px, 2vw, 8.5px);
   font-weight: 800;
   color: var(--steel);
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 .hero-gear-socket .socket-icon {
-  font-size: 26px;
-  line-height: 1.1;
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1;
   margin: 1px 0;
 }
-.hero-gear-socket .socket-name {
+/* Kompakt Variant A: ad/stat gizlidir — uzun-basma/hover ilə üzən etiketdə görünür */
+.hero-gear-socket .socket-name,
+.hero-gear-socket .socket-stat {
+  display: none;
+}
+.hero-gear-socket .socket-tier-tag {
+  font-size: clamp(8px, 2.2vw, 10px);
+  font-weight: 800;
+  line-height: 1;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+/* Minimal uzun-basma etiketi (popup deyil — yalnız ad+stat+tier) */
+.gear-press-tip {
+  position: fixed;
+  z-index: 999999;
+  pointer-events: none;
+  background: rgba(10, 6, 16, 0.96);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 6px 10px;
   font-size: 12px;
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 92px;
-}
-.hero-gear-socket .socket-stat {
-  font-size: 11px;
-  color: var(--moss);
-  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+  transform: translate(-50%, -130%);
 }
 
-/* Mərkəz: Cəngavərin Canlı Vizual Modeli */
+/* Mərkəz: Cəngavərin Canlı Vizual Modeli (Böyüdülmüş və İnteqrasiya Olunmuş) */
 .hero-center-stage {
   display: flex;
   flex-direction: column;
@@ -594,24 +946,24 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
   justify-content: center;
   flex: 1;
   position: relative;
+  z-index: 1;
 }
 .hero-canvas-frame {
   position: relative;
-  width: 170px;
-  height: 200px;
+  width: clamp(120px, 34dvh, 200px);
+  height: clamp(150px, 44dvh, 220px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 #heroDollCanvas {
-  width: 170px;
-  height: 200px;
+  width: 100%;
+  height: 100%;
   display: block;
   image-rendering: pixelated;
-  border-radius: 12px;
-  background: radial-gradient(circle at 50% 60%, rgba(242,190,92,0.14), rgba(16,11,24,0.85) 68%);
-  border: 2px solid var(--line);
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 14px var(--gold-glow);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 .hero-title-badge {
   font-family: var(--display);
@@ -636,6 +988,9 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
   border-radius: 8px;
   padding: 6px 8px;
   text-align: center;
+}
+@media (min-width: 900px) {
+  .hero-stats-strip { grid-template-columns: repeat(8, 1fr); }
 }
 .hero-stat-cell { display: flex; flex-direction: column; gap: 1px; }
 .hero-stat-cell .lbl { font-size: 10px; color: var(--steel); font-weight: 600; }
@@ -668,11 +1023,11 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
 }
 .rpg-inv-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(64px, 16vw, 92px), 1fr));
   gap: 8px;
   overflow-y: auto;
   padding: 2px 4px 8px 2px;
-  max-height: calc(100vh - 215px);
+  max-height: calc(100dvh - 215px);
 }
 .rpg-inv-slot {
   position: relative;
@@ -827,6 +1182,72 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
 @keyframes forgePulse {
   0% { box-shadow: 0 0 6px rgba(105,240,174,0.3); }
   100% { box-shadow: 0 0 16px rgba(105,240,174,0.7); }
+}
+
+/* Təchizat Dəyişdirilməsi Animasiyaları */
+@keyframes socketEquipImpact {
+  0% { transform: scale(0.92); box-shadow: 0 0 24px var(--gold), inset 0 0 15px rgba(255,255,255,0.7); }
+  40% { transform: scale(1.14); box-shadow: 0 0 32px var(--gold-glow), 0 0 20px #fff; }
+  100% { transform: scale(1.0); box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+}
+.hero-gear-socket.equip-swap-pulse {
+  animation: socketEquipImpact 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  z-index: 10;
+}
+
+@keyframes slotEquipPop {
+  0% { transform: scale(0.85); background: rgba(242, 190, 92, 0.3); }
+  50% { transform: scale(1.1); background: rgba(242, 190, 92, 0.18); box-shadow: 0 0 14px var(--gold-glow); }
+  100% { transform: scale(1.0); background: #130d1d; }
+}
+.rpg-inv-slot.equip-slot-pop {
+  animation: slotEquipPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flying-equip-token {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.8), 0 0 18px var(--gold-glow);
+  will-change: transform, opacity;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.25, 1), opacity 0.35s ease;
+}
+
+@keyframes floatStatDiff {
+  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+  25% { opacity: 1; transform: translateY(-4px) scale(1.1); }
+  75% { opacity: 1; transform: translateY(-16px) scale(1.0); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.9); }
+}
+.equip-stat-bubble {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: #110d18;
+  border: 1px solid var(--gold);
+  color: #69f0ae;
+  box-shadow: 0 0 10px rgba(105, 240, 174, 0.6);
+  pointer-events: none;
+  z-index: 20;
+  animation: floatStatDiff 0.9s ease-out forwards;
+}
+
+@keyframes cpBounce {
+  0% { transform: scale(1.0); }
+  35% { transform: scale(1.25); color: #fff; text-shadow: 0 0 12px var(--gold); }
+  100% { transform: scale(1.0); }
+}
+.cp-bump {
+  animation: cpBounce 0.45s ease-out;
 }
 
 /* =====================================================================
@@ -1133,6 +1554,9 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
         </div>
       </div>
       <div class="header-currencies">
+        <button id="viewModeToggleBtn" type="button" title="PC / Mobil görünüşü dəyiş" style="background:#271d34; border:1px solid var(--steel); border-radius:20px; color:#fff; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+          📱 <span>Mobil</span>
+        </button>
         <button id="menuMusicToggleBtn" type="button" title="Mahnını Aç / Söndür" style="background:#271d34; border:1px solid var(--gold); border-radius:20px; color:var(--gold); padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
           🎵 <span>Musiqi: Açıq</span>
         </button>
@@ -1197,7 +1621,7 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
       <!-- 2. DAİMİ TALANTLAR TABI -->
       <div id="tabTalents" class="tab-page" style="display: none;">
         <div class="talents-header-note">
-          <span style="font-family: var(--display); color: var(--gold); font-size: 16px;">⚡ Daimi Talant Ağacı (24 Növ)</span>
+          <span style="font-family: var(--display); color: var(--gold); font-size: 16px;">⚡ Daimi Bacarıqlar (24 Növ)</span>
           <span>Balansınıza uyğun olanlar <b style="color:var(--gold)">qızılı</b> rəngdə parıldayır</span>
         </div>
         <div class="talents-grid" id="talentsGridContainer">
@@ -1243,9 +1667,10 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
               <span id="heroCombatPowerText" style="color:var(--gold); font-size:12px; background:#241a33; border:1px solid var(--gold); border-radius:12px; padding:2px 8px;">24 CP</span>
             </div>
 
-            <div class="hero-doll-arena">
-              <!-- Sol Qanad: Silah və Dəbilqə -->
-              <div class="hero-flank-col">
+            <!-- Ümumi Qəhrəman Bloku (Hero Bloku və daxilindəki 10 təchizat yuvası) -->
+            <div class="hero-doll-arena hero-main-block" id="heroMainBlock">
+              <!-- Sol Qanad: Silah, Dəbilqə, Əlcək, Çəkmə, Məşəl -->
+              <div class="hero-flank-col left">
                 <div class="hero-gear-socket weapon" id="dollSocketWeapon">
                   <span class="socket-type">Silah</span>
                   <span class="socket-icon" id="slotIcoWeapon">⚔️</span>
@@ -1258,17 +1683,35 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
                   <span class="socket-name" id="slotNameHelmet">Dəmir Papaq</span>
                   <span class="socket-stat" id="slotStatHelmet">+2 Müdafiə</span>
                 </div>
+                <div class="hero-gear-socket gloves" id="dollSocketGloves">
+                  <span class="socket-type">Əlcək</span>
+                  <span class="socket-icon" id="slotIcoGloves">🧤</span>
+                  <span class="socket-name" id="slotNameGloves">Parça Əlcək</span>
+                  <span class="socket-stat" id="slotStatGloves">+2% Kritik</span>
+                </div>
+                <div class="hero-gear-socket boots" id="dollSocketBoots">
+                  <span class="socket-type">Çəkmə</span>
+                  <span class="socket-icon" id="slotIcoBoots">🥾</span>
+                  <span class="socket-name" id="slotNameBoots">Parça Çəkmə</span>
+                  <span class="socket-stat" id="slotStatBoots">+15 Əsgər HP</span>
+                </div>
+                <div class="hero-gear-socket torch" id="dollSocketTorch">
+                  <span class="socket-type">Məşəl</span>
+                  <span class="socket-icon" id="slotIcoTorch">🔥</span>
+                  <span class="socket-name" id="slotNameTorch">Adi Məşəl</span>
+                  <span class="socket-stat" id="slotStatTorch">+1 Zərər</span>
+                </div>
               </div>
 
               <!-- Mərkəz: Cəngavərin 3D/Piksel Canlı Modeli -->
               <div class="hero-center-stage">
                 <div class="hero-canvas-frame">
-                  <canvas id="heroDollCanvas" width="170" height="200"></canvas>
+                  <canvas id="heroDollCanvas" width="170" height="220"></canvas>
                 </div>
               </div>
 
-              <!-- Sağ Qanad: Zireh və Aksesuar -->
-              <div class="hero-flank-col">
+              <!-- Sağ Qanad: Zireh, Üzük, Boyunbağı, Kəmər, Pelerin -->
+              <div class="hero-flank-col right">
                 <div class="hero-gear-socket armor" id="dollSocketArmor">
                   <span class="socket-type">Zireh</span>
                   <span class="socket-icon" id="slotIcoArmor">🛡️</span>
@@ -1276,10 +1719,28 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
                   <span class="socket-stat" id="slotStatArmor">+15 Can</span>
                 </div>
                 <div class="hero-gear-socket ring" id="dollSocketRing">
-                  <span class="socket-type">Aksesuar</span>
+                  <span class="socket-type">Üzük</span>
                   <span class="socket-icon" id="slotIcoRing">💍</span>
                   <span class="socket-name" id="slotNameRing">Bürünc Üzük</span>
                   <span class="socket-stat" id="slotStatRing">+5% Qızıl</span>
+                </div>
+                <div class="hero-gear-socket necklace" id="dollSocketNecklace">
+                  <span class="socket-type">Boyunbağı</span>
+                  <span class="socket-icon" id="slotIcoNecklace">📿</span>
+                  <span class="socket-name" id="slotNameNecklace">Dəri Boyunbağı</span>
+                  <span class="socket-stat" id="slotStatNecklace">+1% CanOğurlama</span>
+                </div>
+                <div class="hero-gear-socket belt" id="dollSocketBelt">
+                  <span class="socket-type">Kəmər</span>
+                  <span class="socket-icon" id="slotIcoBelt">🎗️</span>
+                  <span class="socket-name" id="slotNameBelt">Parça Kəmər</span>
+                  <span class="socket-stat" id="slotStatBelt">+10 HP</span>
+                </div>
+                <div class="hero-gear-socket cloak" id="dollSocketCloak">
+                  <span class="socket-type">Pelerin</span>
+                  <span class="socket-icon" id="slotIcoCloak">🧥</span>
+                  <span class="socket-name" id="slotNameCloak">Parça Pelerin</span>
+                  <span class="socket-stat" id="slotStatCloak">+2% Yayınma</span>
                 </div>
               </div>
             </div>
@@ -1302,6 +1763,22 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
                 <span class="lbl">Müdafiə</span>
                 <span class="val" id="statTotalDef" style="color:var(--steel);">2</span>
               </div>
+              <div class="hero-stat-cell">
+                <span class="lbl">CanOğurlama</span>
+                <span class="val" id="statTotalLifesteal" style="color:#ef9a9a;">0%</span>
+              </div>
+              <div class="hero-stat-cell">
+                <span class="lbl">Yayınma</span>
+                <span class="val" id="statTotalEvasion" style="color:#80deea;">0%</span>
+              </div>
+              <div class="hero-stat-cell">
+                <span class="lbl">Qızıl</span>
+                <span class="val" id="statTotalGold" style="color:#ffe082;">+0%</span>
+              </div>
+              <div class="hero-stat-cell">
+                <span class="lbl">Əsgər HP</span>
+                <span class="val" id="statTotalSoldierHp" style="color:#a5d6a7;">0</span>
+              </div>
             </div>
           </div>
 
@@ -1309,7 +1786,10 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
           <div class="inventory-panel">
             <div class="inventory-header">
               <span>🎒 Qənimət Çantası</span>
-              <span id="heroBagCountText" style="font-size:12px; color:var(--steel);">5 / 24 Xana</span>
+              <span style="display:flex; gap:6px; align-items:center;">
+                <button id="testGrantAllBtn" type="button" style="font-size:11px; padding:2px 8px; border-radius:6px; border:1px dashed #ffb74d; background:rgba(255,183,77,0.12); color:#ffe082; cursor:pointer;" title="TEST-ONLY: bütün itemləri çantaya ver (sonra silinəcək)">TEST: Hamısını ver</button>
+                <span id="heroBagCountText" style="font-size:12px; color:var(--steel);">5 / 24 Xana</span>
+              </span>
             </div>
             <div class="rpg-inv-grid" id="inventoryGridContainer">
               <!-- Dinamik olaraq 24 xana (dolu və boş) burada generasiya olunur -->
@@ -1377,7 +1857,7 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
       </button>
       <button class="nav-tab-btn" data-tab="tabTalents" type="button">
         <span class="tab-icon">⚡</span>
-        <span class="tab-label">Talantlar</span>
+        <span class="tab-label">Bacarıqlar</span>
       </button>
       <button class="nav-tab-btn active main-tab" data-tab="tabRaid" type="button">
         <span class="tab-icon">⚔️</span>
@@ -1427,6 +1907,18 @@ button { font-family: var(--font); cursor: pointer; border: none; outline: none;
       <div class="hud-group">
         <button class="hud-action-btn upgrade" id="openRaidUpgradeBtn" type="button">🛠️ Gümüşlə Güclən</button>
         <button class="hud-action-btn menu" id="openSettingsBtn" type="button">☰</button>
+      </div>
+    </div>
+
+    <!-- Toxunma idarəetməsi: üzən analog joystick (sol yarı) + hücum/tullanma (sağ) — yalnız mobil/toxunma -->
+    <div id="touchControls" aria-hidden="true">
+      <div id="joyZone"></div>
+      <div id="joystickBase">
+        <div id="joystickKnob"></div>
+      </div>
+      <div id="touchButtons">
+        <button id="jumpBtn" type="button" aria-label="Tullan">⬆️</button>
+        <button id="attackBtn" type="button" aria-label="Hücum">⚔️</button>
       </div>
     </div>
 
@@ -2142,10 +2634,10 @@ function soldierUpdate(dt) {
   const S = state.sol;
   S.cd = Math.max(0, S.cd - dt); S.flash = Math.max(0, S.flash - dt);
   if (S.dead) { S.respawn -= dt; if (S.respawn <= 0) Object.assign(S, newSoldier()); SL.x = S.x; SL.y = S.y; return; }
-  let ix = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), iy = (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0);
+  let ix = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + (touchMove.x || 0), iy = (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0) + (touchMove.y || 0);
   S.moving = ix !== 0 || iy !== 0;
   if (S.moving) {
-    const l = Math.hypot(ix, iy); ix /= l; iy /= l;
+    const l = Math.hypot(ix, iy); if (l > 1) { ix /= l; iy /= l; }
     S.x += ix * SOL.speed * dt; S.y += iy * SOL.speed * dt;
     if (!S.act) { S.fx = ix; S.fy = iy; if (ix) S.flip = ix > 0 ? 1 : -1; }
     S.walk += dt * 14;
@@ -2205,6 +2697,7 @@ function newState() {
 let state = newState(), speedIdx = 0, showRange = true, warpOn = true;
 const SPEEDS = [1, 2, 4];
 const keys = new Set();
+const touchMove = { x: 0, y: 0 }; // analog joystick vektoru (-1..1)
 const PIVOT = [0, -94];                       // arbaletin düz piksel koordinatındaki yeri
 const cam = { x: 0, y: 0, zoom: 3 };          // x,y: bakılan nokta (m)
 const fxp = x => x * Z, fyp = y => y * Z * TILT;
@@ -3324,6 +3817,37 @@ const flameSpr = [0, 1, 2].map(f => hsprite(5, 7, ({ R }) => {
   R(2.5 - 0.3, 7 - h - (f === 1 ? 0.7 : 0.3), 0.6, 0.9, '#c8602a');
 }, true));
 
+function getTorchFlameColor() {
+  try { const t = (typeof getEquippedTorch === 'function' ? getEquippedTorch() : null); return (t && t.flameColor) || '#ff9d2e'; } catch (e) { return '#ff9d2e'; }
+}
+const _torchFlameCache = {};
+function hexToFlameRgb(hex) {
+  const h = String(hex || '#ff9d2e').replace('#', '');
+  const v = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  return [parseInt(v.slice(0, 2), 16) || 255, parseInt(v.slice(2, 4), 16) || 157, parseInt(v.slice(4, 6), 16) || 46];
+}
+function getTorchFlameSprite(i) {
+  const base = flameSpr[i % flameSpr.length];
+  if (!base) return base;
+  let color = '#ff9d2e';
+  try { color = getTorchFlameColor(); } catch (e) {}
+  if (color === '#ff9d2e') return base;
+  const key = color + '_' + i;
+  if (_torchFlameCache[key]) return _torchFlameCache[key];
+  try {
+    const c = document.createElement('canvas');
+    c.width = base.width; c.height = base.height;
+    const g = c.getContext('2d');
+    g.drawImage(base, 0, 0);
+    g.globalCompositeOperation = 'source-atop';
+    const [r, gg, b] = hexToFlameRgb(color);
+    g.fillStyle = 'rgba(' + r + ',' + gg + ',' + b + ',0.55)';
+    g.fillRect(0, 0, c.width, c.height);
+    _torchFlameCache[key] = c;
+    return c;
+  } catch (e) { return base; }
+}
+
 /* ---------- eski (kaba) sprite'ları yeni piksel yoğunluğuna taşır: Scale3x ile kenar yumuşatma, ince kontur, doku ve kenar ışığı ---------- */
 function lift(src) {
   const w = src.width, h = src.height, W = w * HR, H = h * HR;
@@ -3377,7 +3901,7 @@ const dspr = (c, x, y) => F.drawImage(c.hi || c, x, y, c.width, c.height);
 const hline = (x0, y0, x1, y1, col) => { F.save(); F.scale(1 / HR, 1 / HR); line(F, x0 * HR, y0 * HR, x1 * HR, y1 * HR, col); F.restore(); };
 const hrect = (x, y, w, h, col) => { F.fillStyle = col; F.fillRect(x, y, w, h); };
 function shadowHi(g, cx, cy, rx, ry, a) { g.save(); g.fillStyle = 'rgba(6,5,10,' + a + ')'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 6.2832); g.fill(); g.restore(); }
-function drawFlame(x, y, t, ph) { const sp = flameSpr[(Math.floor(t * 9) + ph) % 3]; F.drawImage(sp, x - 2.5, y - 7, sp.width / HR, sp.height / HR); }
+function drawFlame(x, y, t, ph) { const sp = (typeof getTorchFlameSprite === 'function' ? getTorchFlameSprite((Math.floor(t * 9) + ph) % 3) : flameSpr[(Math.floor(t * 9) + ph) % 3]); F.drawImage(sp, x - 2.5, y - 7, sp.width / HR, sp.height / HR); }
 
 function dispAngle(S) { const A = S.act; return A && A.kind === 'spin' ? S.sa + (A.t % 0.4) / 0.4 * Math.PI * 2 : Math.atan2(S.fy, S.fx); }
 function drawSoldier() {
@@ -3401,7 +3925,7 @@ function drawSoldier() {
 function drawSoldierFx() {
   const S = state.sol; if (S.dead) return;
   const a = dispAngle(S), sx = Math.round(fxp(S.x)), jz = Math.round(S.z * 7), sy = Math.round(fyp(S.y)), th = S._th || [sx, sy - 40], fx = th[0], fy = th[1], f = Math.floor(state.time * 9) % 3, A = S.act;
-  F.globalCompositeOperation = 'lighter'; glowAt(fx, fy, 26, 0.22 * SL.k); F.globalCompositeOperation = 'source-over';
+  F.globalCompositeOperation = 'lighter'; glowAt(fx, fy, 26, 0.22 * SL.k, (() => { try { const [r, g, b] = hexToFlameRgb(getTorchFlameColor()); return r + ',' + g + ',' + b; } catch (e) { return '255,190,100'; } })()); F.globalCompositeOperation = 'source-over';
   drawFlame(fx, fy + 1, state.time, 1);
   const bx = sx - 10, by = sy - jz - 42;
   F.fillStyle = '#0c0910'; F.fillRect(bx - 1, by - 1, 22, 4); F.fillStyle = '#a24f55'; F.fillRect(bx, by, Math.round(20 * S.hp / SOL.hp), 2);
@@ -3519,9 +4043,10 @@ function renderLights(zoom, cfx, cfy, x0, x1, y0, y1) {
   hg.addColorStop(0, 'rgb(120,90,56)'); hg.addColorStop(1, 'rgb(0,0,0)'); Lg.fillStyle = hg; Lg.fillRect(-70, -70, 140, 140); Lg.restore();
   Lg.setTransform(1, 0, 0, 1, 0, 0); Lg.globalCompositeOperation = 'source-over';
 }
-function glowAt(x, y, r, a) {
+function glowAt(x, y, r, a, color) {
+  const core = color || '255,190,100';
   const g = F.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, 'rgba(255,190,100,' + a + ')'); g.addColorStop(1, 'rgba(255,190,100,0)');
+  g.addColorStop(0, 'rgba(' + core + ',' + a + ')'); g.addColorStop(1, 'rgba(' + core + ',0)');
   F.fillStyle = g; F.fillRect(x - r, y - r, 2 * r, 2 * r);
 }
 
@@ -3759,7 +4284,14 @@ function restart() {
 const pts = new Map();
 let pinchD = 0;
 function hideHint() { hintEl.hidden = true; }
-disp.addEventListener('pointerdown', e => { disp.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinchD = Math.hypot(a.x - b.x, a.y - b.y); } });
+disp.addEventListener('pointerdown', e => {
+  // Mobil/toxunma: sol yarı yalnız hərəkət (joystick) üçündür — kamera yalnız sağ yarıda sürüklənir
+  try {
+    const touchMode = document.documentElement.dataset.view === 'mobile' || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+    if (touchMode && e.clientX < window.innerWidth / 2) return;
+  } catch (err) {}
+  disp.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinchD = Math.hypot(a.x - b.x, a.y - b.y); }
+});
 disp.addEventListener('pointermove', e => {
   const p = pts.get(e.pointerId); if (!p) return;
   const rc = disp.getBoundingClientRect(), k = VW / rc.width, dx = e.clientX - p.x, dy = e.clientY - p.y;
@@ -3775,6 +4307,95 @@ disp.addEventListener('pointermove', e => {
 });
 const endPtr = e => { pts.delete(e.pointerId); pinchD = 0; };
 disp.addEventListener('pointerup', endPtr); disp.addEventListener('pointercancel', endPtr);
+
+/* --- Toxunma idarəetməsi: üzən analog joystick + hücum/tullanma düymələri --- */
+(function initTouchControls() {
+  const zone = document.getElementById('joyZone');
+  const base = document.getElementById('joystickBase');
+  const knob = document.getElementById('joystickKnob');
+  const atkBtn = document.getElementById('attackBtn');
+  const jmpBtn = document.getElementById('jumpBtn');
+  if (!zone || !base || !knob) return;
+  const R = 34; // knob-un mərkəzdən maksimum uzaqlığı (px)
+  let joyId = null;
+  let originX = 0, originY = 0; // dinamik mərkəz (barmağın ilk toxunduğu nöqtə)
+
+  function resetJoy() {
+    joyId = null;
+    touchMove.x = 0; touchMove.y = 0;
+    knob.style.transform = 'translate(-50%, -50%)';
+    base.classList.remove('active');
+  }
+  function placeBase(x, y) {
+    originX = x; originY = y;
+    base.style.left = x + 'px';
+    base.style.top = y + 'px';
+    base.classList.add('active');
+  }
+  function updateJoy(e) {
+    let dx = e.clientX - originX, dy = e.clientY - originY;
+    const d = Math.hypot(dx, dy);
+    if (d > R) { dx = dx / d * R; dy = dy / d * R; }
+    knob.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
+    // Ölü zona: kiçik titrəməni hərəkət sayma
+    touchMove.x = Math.abs(dx) < 5 ? 0 : dx / R;
+    touchMove.y = Math.abs(dy) < 5 ? 0 : dy / R;
+    if (typeof hideHint === 'function') hideHint();
+  }
+  zone.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (joyId !== null) return;
+    joyId = e.pointerId;
+    try { zone.setPointerCapture(e.pointerId); } catch (err) {}
+    placeBase(e.clientX, e.clientY);
+    updateJoy(e);
+  });
+  zone.addEventListener('pointermove', e => {
+    if (e.pointerId !== joyId) return;
+    e.preventDefault(); e.stopPropagation();
+    updateJoy(e);
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(evt =>
+    zone.addEventListener(evt, e => { if (e.pointerId === joyId || evt === 'lostpointercapture') resetJoy(); })
+  );
+  zone.addEventListener('contextmenu', e => e.preventDefault());
+
+  function bindBtn(btn, onDown, onUp) {
+    if (!btn) return;
+    btn.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      btn.classList.add('pressed');
+      if (onDown) onDown();
+      if (typeof hideHint === 'function') hideHint();
+    });
+    const release = e => {
+      btn.classList.remove('pressed');
+      if (onUp) onUp();
+    };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(evt => btn.addEventListener(evt, release));
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+  }
+  // Hücum: bas = vuruş (2-ci tez basış spin, saxlama dalğa — soldierAttack məntiqi), burax = holding=false
+  bindBtn(atkBtn,
+    () => { try { soldierAttack(); } catch (err) {} },
+    () => { try { state.sol.holding = false; } catch (err) {} }
+  );
+  // Tullanma
+  bindBtn(jmpBtn,
+    () => { try { state.sol.jumpReq = true; } catch (err) {} },
+    null
+  );
+
+  // Mobil ipucu mətni
+  try {
+    if (document.documentElement.dataset.view === 'mobile' || ('ontouchstart' in window)) {
+      const h = document.getElementById('hint');
+      if (h) h.textContent = '🕹️ Sol: hərəkət · ⚔️: vuruş (2× fırlanma, saxla: dalğa) · ⬆️: tullan · Sürüklə: kamera';
+    }
+  } catch (err) {}
+})();
+
 disp.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015)); hideHint(); }, { passive: false });
 document.addEventListener('keydown', e => {
   if (e.target !== document.body) return;
@@ -3827,7 +4448,7 @@ function fit() {
   if (!disp) return;
   const winW = window.innerWidth;
   const winH = window.innerHeight;
-  // Kənarlarda qara ekran qalmamaq üçün Math.max ilə tam ekranı örtürük (cover)
+  // Tam ekran cover: qara zolaq yoxdur, köməkçi səhnə müəyyən hissədə kəsilə bilər (dartma yoxdur)
   const sc = Math.max(winW / VW, winH / VH);
   const dw = Math.ceil(VW * sc);
   const dh = Math.ceil(VH * sc);
@@ -3853,7 +4474,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    ===================================================================== */
 let appMode = 'menu'; // 'menu' və ya 'raid'
 
-const META_KEY = 'kule_savunma_meta_v2';
+const META_KEY = 'kule_savunma_meta_v3';
 
 // Silahlar və Təchizat Verilənlər Bazası (3D Qılınc ölçüləri ilə)
 const WEAPON_PRESETS = {
@@ -3874,17 +4495,68 @@ const ARMOR_PRESETS = {
 const HELMET_PRESETS = {
   iron_helm: { id: 'iron_helm', name: 'Dəmir Dəbilqə', tier: 'Common', statText: '+2 Müdafiə', bonusDef: 2, icon: '🪖', type: 'helmet' },
   knight_helm: { id: 'knight_helm', name: 'Qoruyucu Dəbilqə', tier: 'Rare', statText: '+6 Müdafiə', bonusDef: 6, icon: '🪖', type: 'helmet' },
-  crusader_helm: { id: 'crusader_helm', name: 'Səlibçi Dəbilqəsi', tier: 'Epic', statText: '+14 Müdafiə', bonusDef: 14, icon: '🪖', type: 'helmet' }
+  crusader_helm: { id: 'crusader_helm', name: 'Səlibçi Dəbilqəsi', tier: 'Epic', statText: '+14 Müdafiə', bonusDef: 14, icon: '⛑️', type: 'helmet' },
+  paladin_helm: { id: 'paladin_helm', name: 'Paladin Dəbilqəsi', tier: 'Legendary', statText: '+26 Müdafiə', bonusDef: 26, icon: '👑', type: 'helmet' }
 };
 
 const RING_PRESETS = {
   bronze_ring: { id: 'bronze_ring', name: 'Bürünc Üzük', tier: 'Common', statText: '+5% Qızıl', goldBonus: 5, icon: '💍', type: 'ring' },
   silver_ring: { id: 'silver_ring', name: 'Gümüş Üzük', tier: 'Rare', statText: '+12% Qızıl', goldBonus: 12, icon: '💍', type: 'ring' },
-  ruby_ring: { id: 'ruby_ring', name: 'Yaqut Üzük', tier: 'Epic', statText: '+20% Qızıl', goldBonus: 20, icon: '💍', type: 'ring' }
+  ruby_ring: { id: 'ruby_ring', name: 'Yaqut Üzük', tier: 'Epic', statText: '+20% Qızıl', goldBonus: 20, icon: '💎', type: 'ring' },
+  diamond_ring: { id: 'diamond_ring', name: 'Almaz Üzük', tier: 'Legendary', statText: '+35% Qızıl', goldBonus: 35, icon: '💠', type: 'ring' }
+};
+
+const NECKLACE_PRESETS = {
+  leather_necklace: { id: 'leather_necklace', name: 'Dəri Boyunbağı', tier: 'Common', statText: '+1% CanOğurlama', lifesteal: 1, icon: '📿', type: 'necklace' },
+  silver_necklace: { id: 'silver_necklace', name: 'Gümüş Boyunbağı', tier: 'Rare', statText: '+2% CanOğurlama', lifesteal: 2, icon: '📿', type: 'necklace' },
+  ruby_necklace: { id: 'ruby_necklace', name: 'Yaqut Boyunbağı', tier: 'Epic', statText: '+4% CanOğurlama', lifesteal: 4, icon: '🔮', type: 'necklace' },
+  dragon_necklace: { id: 'dragon_necklace', name: 'Əjdaha Boyunbağısı', tier: 'Legendary', statText: '+7% CanOğurlama', lifesteal: 7, icon: '🧿', type: 'necklace' }
+};
+
+const GLOVES_PRESETS = {
+  cloth_gloves: { id: 'cloth_gloves', name: 'Parça Əlcək', tier: 'Common', statText: '+2% Kritik', bonusCrit: 2, icon: '🧤', type: 'gloves' },
+  leather_gloves: { id: 'leather_gloves', name: 'Dəri Əlcək', tier: 'Rare', statText: '+4% Kritik', bonusCrit: 4, icon: '🧤', type: 'gloves' },
+  knight_gloves: { id: 'knight_gloves', name: 'Cəngavər Əlcəyi', tier: 'Epic', statText: '+7% Kritik', bonusCrit: 7, icon: '🥊', type: 'gloves' },
+  dragon_gloves: { id: 'dragon_gloves', name: 'Əjdaha Əlcəyi', tier: 'Legendary', statText: '+12% Kritik', bonusCrit: 12, icon: '🐲', type: 'gloves' }
+};
+
+const BOOTS_PRESETS = {
+  cloth_boots: { id: 'cloth_boots', name: 'Parça Çəkmə', tier: 'Common', statText: '+15 Əsgər HP', bonusSoldierHp: 15, bonusMove: 0.02, icon: '🥾', type: 'boots' },
+  leather_boots: { id: 'leather_boots', name: 'Dəri Çəkmə', tier: 'Rare', statText: '+35 Əsgər HP', bonusSoldierHp: 35, bonusMove: 0.04, icon: '🥾', type: 'boots' },
+  knight_boots: { id: 'knight_boots', name: 'Cəngavər Çəkməsi', tier: 'Epic', statText: '+70 Əsgər HP', bonusSoldierHp: 70, bonusMove: 0.07, icon: '👢', type: 'boots' },
+  dragon_boots: { id: 'dragon_boots', name: 'Əjdaha Çəkməsi', tier: 'Legendary', statText: '+140 Əsgər HP', bonusSoldierHp: 140, bonusMove: 0.12, icon: '🌩️', type: 'boots' }
+};
+
+const BELT_PRESETS = {
+  cloth_belt: { id: 'cloth_belt', name: 'Parça Kəmər', tier: 'Common', statText: '+10 HP +1 Müd', bonusHp: 10, bonusDef: 1, icon: '🎗️', type: 'belt' },
+  leather_belt: { id: 'leather_belt', name: 'Dəri Kəmər', tier: 'Rare', statText: '+25 HP +2 Müd', bonusHp: 25, bonusDef: 2, icon: '🎗️', type: 'belt' },
+  knight_belt: { id: 'knight_belt', name: 'Cəngavər Kəməri', tier: 'Epic', statText: '+50 HP +4 Müd', bonusHp: 50, bonusDef: 4, icon: '⛓️', type: 'belt' },
+  dragon_belt: { id: 'dragon_belt', name: 'Əjdaha Kəməri', tier: 'Legendary', statText: '+100 HP +8 Müd', bonusHp: 100, bonusDef: 8, icon: '🐉', type: 'belt' }
+};
+
+const CLOAK_PRESETS = {
+  cloth_cloak: { id: 'cloth_cloak', name: 'Parça Pelerin', tier: 'Common', statText: '+2% Yayınma', evasion: 2, icon: '🧥', type: 'cloak' },
+  shadow_cloak: { id: 'shadow_cloak', name: 'Kölgə Pelerini', tier: 'Rare', statText: '+4% Yayınma', evasion: 4, icon: '🧥', type: 'cloak' },
+  phantom_cloak: { id: 'phantom_cloak', name: 'Fantom Pelerini', tier: 'Epic', statText: '+7% Yayınma', evasion: 7, icon: '🥷', type: 'cloak' },
+  dragon_cloak: { id: 'dragon_cloak', name: 'Əjdaha Pelerini', tier: 'Legendary', statText: '+12% Yayınma', evasion: 12, icon: '🐲', type: 'cloak' }
+};
+
+const TORCH_PRESETS = {
+  torch_common: { id: 'torch_common', name: 'Adi Məşəl', tier: 'Common', statText: '+1 Zərər +3% Qızıl', bonusAtk: 1, goldBonus: 3, flameColor: '#ff9d2e', icon: '🔥', type: 'torch' },
+  torch_rare: { id: 'torch_rare', name: 'Mavi Alovlu Məşəl', tier: 'Rare', statText: '+3 Zərər +8% Qızıl', bonusAtk: 3, goldBonus: 8, flameColor: '#3fbfff', icon: '💙', type: 'torch' },
+  torch_epic: { id: 'torch_epic', name: 'Bənövşəyi Alovlu Məşəl', tier: 'Epic', statText: '+6 Zərər +15% Qızıl', bonusAtk: 6, goldBonus: 15, flameColor: '#c26bff', icon: '💜', type: 'torch' },
+  torch_legendary: { id: 'torch_legendary', name: 'Əfsanəvi Qızıl Məşəl', tier: 'Legendary', statText: '+12 Zərər +25% Qızıl', bonusAtk: 12, goldBonus: 25, flameColor: '#ffd700', icon: '🏮', type: 'torch' }
 };
 
 function getItemDef(id) {
-  return WEAPON_PRESETS[id] || ARMOR_PRESETS[id] || HELMET_PRESETS[id] || RING_PRESETS[id] || null;
+  return WEAPON_PRESETS[id] || ARMOR_PRESETS[id] || HELMET_PRESETS[id] || RING_PRESETS[id] || NECKLACE_PRESETS[id] || GLOVES_PRESETS[id] || BOOTS_PRESETS[id] || BELT_PRESETS[id] || CLOAK_PRESETS[id] || TORCH_PRESETS[id] || null;
+}
+
+function getItemsByTier(tier) {
+  const all = [WEAPON_PRESETS, ARMOR_PRESETS, HELMET_PRESETS, RING_PRESETS, NECKLACE_PRESETS, GLOVES_PRESETS, BOOTS_PRESETS, BELT_PRESETS, CLOAK_PRESETS, TORCH_PRESETS];
+  const out = [];
+  all.forEach(tbl => { Object.values(tbl).forEach(def => { if (def.tier === tier) out.push(def); }); });
+  return out;
 }
 
 const FORGE_UPGRADES = {
@@ -3897,8 +4569,28 @@ const FORGE_UPGRADES = {
   plate_armor: 'dragon_armor',
   iron_helm: 'knight_helm',
   knight_helm: 'crusader_helm',
+  crusader_helm: 'paladin_helm',
   bronze_ring: 'silver_ring',
-  silver_ring: 'ruby_ring'
+  silver_ring: 'ruby_ring',
+  ruby_ring: 'diamond_ring',
+  leather_necklace: 'silver_necklace',
+  silver_necklace: 'ruby_necklace',
+  ruby_necklace: 'dragon_necklace',
+  cloth_gloves: 'leather_gloves',
+  leather_gloves: 'knight_gloves',
+  knight_gloves: 'dragon_gloves',
+  cloth_boots: 'leather_boots',
+  leather_boots: 'knight_boots',
+  knight_boots: 'dragon_boots',
+  cloth_belt: 'leather_belt',
+  leather_belt: 'knight_belt',
+  knight_belt: 'dragon_belt',
+  cloth_cloak: 'shadow_cloak',
+  shadow_cloak: 'phantom_cloak',
+  phantom_cloak: 'dragon_cloak',
+  torch_common: 'torch_rare',
+  torch_rare: 'torch_epic',
+  torch_epic: 'torch_legendary'
 };
 
 // 24 DAİMİ TALANT VERİLƏNLƏRİ (5 Qızıldan başlayaraq 3-5 qızıl artan balans)
@@ -3936,9 +4628,36 @@ function loadMeta() {
       const parsed = JSON.parse(raw);
       if (!parsed.talents) parsed.talents = {};
       if (!parsed.inventory) parsed.inventory = [];
-      if (!parsed.equipped) parsed.equipped = { weapon: 'broad_sword', armor: 'leather_armor', helmet: 'iron_helm', ring: 'bronze_ring' };
+      if (!parsed.equipped) parsed.equipped = { weapon: 'broad_sword', armor: 'leather_armor', helmet: 'iron_helm', ring: 'bronze_ring', necklace: 'leather_necklace', gloves: 'cloth_gloves', boots: 'cloth_boots', belt: 'cloth_belt', cloak: 'cloth_cloak', torch: 'torch_common' };
       if (typeof parsed.gems === 'undefined') parsed.gems = 40;
       if (typeof parsed.maxSlots === 'undefined' || parsed.maxSlots < 30) parsed.maxSlots = 30;
+
+      // Əvvəllər üst-üstə yığılmış (count > 1) əşyaları təkdən-tək (count: 1) xanalara açırıq
+      const unstacked = [];
+      parsed.inventory.forEach(item => {
+        const def = getItemDef(item.id);
+        const type = item.type || (def ? def.type : 'weapon');
+        const qty = Math.max(1, item.count || 1);
+        for (let i = 0; i < qty; i++) {
+          unstacked.push({ id: item.id, count: 1, type });
+        }
+      });
+      parsed.inventory = unstacked;
+
+      // Geyinilmiş əşyaları çantadan ayırırıq (onlar yalnız qəhrəmanın əynində göstərilir)
+      if (!parsed._equippedSeparated) {
+        ['weapon', 'armor', 'helmet', 'ring', 'necklace', 'gloves', 'boots', 'belt', 'cloak', 'torch'].forEach(eqType => {
+          const eqId = parsed.equipped ? parsed.equipped[eqType] : null;
+          if (eqId) {
+            const idx = parsed.inventory.findIndex(i => i.id === eqId);
+            if (idx !== -1) {
+              parsed.inventory.splice(idx, 1);
+            }
+          }
+        });
+        parsed._equippedSeparated = true;
+      }
+
       return parsed;
     }
   } catch (e) {}
@@ -3953,14 +4672,19 @@ function loadMeta() {
       weapon: 'broad_sword',
       armor: 'leather_armor',
       helmet: 'iron_helm',
-      ring: 'bronze_ring'
+      ring: 'bronze_ring',
+      necklace: 'leather_necklace',
+      gloves: 'cloth_gloves',
+      boots: 'cloth_boots',
+      belt: 'cloth_belt',
+      cloak: 'cloth_cloak',
+      torch: 'torch_common'
     },
     inventory: [
       { id: 'short_sword', count: 1, type: 'weapon' },
-      { id: 'broad_sword', count: 3, type: 'weapon' },
-      { id: 'leather_armor', count: 2, type: 'armor' },
-      { id: 'iron_helm', count: 1, type: 'helmet' },
-      { id: 'bronze_ring', count: 1, type: 'ring' }
+      { id: 'broad_sword', count: 1, type: 'weapon' },
+      { id: 'broad_sword', count: 1, type: 'weapon' },
+      { id: 'leather_armor', count: 1, type: 'armor' }
     ]
   };
 }
@@ -3974,8 +4698,22 @@ function saveMeta() {
   renderMenu();
 }
 
+function getInventoryItemCount(id) {
+  return (meta.inventory || []).filter(i => i.id === id).length;
+}
+
 function getEquippedWeapon() {
   return WEAPON_PRESETS[meta.equipped.weapon] || WEAPON_PRESETS.broad_sword;
+}
+
+function getEquippedTorch() {
+  return TORCH_PRESETS[(meta.equipped && meta.equipped.torch)] || TORCH_PRESETS.torch_common;
+}
+
+function getEquippedDef(type, fallbackId) {
+  const def = getItemDef(meta.equipped ? meta.equipped[type] : null);
+  if (def) return def;
+  return getItemDef(fallbackId);
 }
 
 function getTalentCost(t) {
@@ -4035,24 +4773,38 @@ function unlockMoreBagSlots() {
   alert(`🎉 Təbrik edirik! Çantanız 10 xana genişləndirildi: ${meta.maxSlots}/200 Xana!`);
 }
 
-// Qənimət Düşmə Hadisəsi
+// Qənimət Düşmə Hadisəsi (Hər əşya ayrıca xanaya əlavə olunur, üst-üstə sayılmır)
 function onZombieLootDrop() {
-  const pool = ['short_sword', 'broad_sword', 'leather_armor', 'iron_helm', 'bronze_ring'];
+  const pool = ['short_sword', 'broad_sword', 'leather_armor', 'iron_helm', 'bronze_ring', 'leather_necklace', 'cloth_gloves', 'cloth_boots', 'cloth_belt', 'cloth_cloak', 'torch_common'];
   const droppedId = pool[Math.floor(Math.random() * pool.length)];
-  const existing = meta.inventory.find(i => i.id === droppedId);
-  if (existing) existing.count += 1;
-  else meta.inventory.push({ id: droppedId, count: 1, type: droppedId.includes('sword') ? 'weapon' : (droppedId.includes('armor') ? 'armor' : (droppedId.includes('helm') ? 'helmet' : 'ring')) });
-  saveMeta();
+  const maxCap = meta.maxSlots || 30;
+  if (meta.inventory.length < maxCap) {
+    const def = getItemDef(droppedId);
+    meta.inventory.push({
+      id: droppedId,
+      count: 1,
+      type: def ? def.type : 'weapon'
+    });
+    saveMeta();
+  }
 }
 
-// Sandıq Açılışı
+// Sandıq Açılışı (Hər əşya ayrıca xanaya düşür) — tier-ə uyğun bütün 10 tipdən random
 function openChest(costGems, guaranteedTier) {
+  const maxCap = meta.maxSlots || 30;
+  if (meta.inventory.length >= maxCap) {
+    alert(`Çantanız doludur (${meta.inventory.length}/${maxCap} Xana)! Sandıq açmaq üçün çantada boş xana olmalıdır.`);
+    return;
+  }
   if (costGems > 0) {
     if (meta.gems < costGems) { alert('Kifayət qədər kristalınız yoxdur!'); return; }
     meta.gems -= costGems;
   }
   let droppedId = 'broad_sword';
-  if (guaranteedTier === 'Legendary') droppedId = 'battleaxe';
+  const tierPool = (typeof getItemsByTier === 'function' ? getItemsByTier(guaranteedTier) : []).map(d => d.id);
+  if (tierPool.length > 0) {
+    droppedId = tierPool[Math.floor(Math.random() * tierPool.length)];
+  } else if (guaranteedTier === 'Legendary') droppedId = 'battleaxe';
   else if (guaranteedTier === 'Epic') droppedId = 'claymore';
   else if (guaranteedTier === 'Rare') droppedId = 'long_sword';
   else droppedId = Math.random() < 0.5 ? 'broad_sword' : 'short_sword';
@@ -4060,18 +4812,112 @@ function openChest(costGems, guaranteedTier) {
   const goldGain = costGems === 0 ? 25 : costGems * 2;
   meta.gold += goldGain;
 
-  const existing = meta.inventory.find(i => i.id === droppedId);
-  if (existing) existing.count += 1;
-  else meta.inventory.push({ id: droppedId, count: 1, type: 'weapon' });
+  const def = getItemDef(droppedId);
+  meta.inventory.push({ id: droppedId, count: 1, type: def ? def.type : 'weapon' });
 
   saveMeta();
-  alert('Təbrik edirik! Sandıqdan çıxdı: ' + (WEAPON_PRESETS[droppedId] ? WEAPON_PRESETS[droppedId].name : droppedId) + ' və +' + goldGain + ' Qızıl!');
+  alert('Təbrik edirik! Sandıqdan çıxdı: ' + (def ? def.name : droppedId) + ' və +' + goldGain + ' Qızıl!');
 }
 
 $('openWoodChestBtn').addEventListener('click', () => openChest(0, 'Common'));
 $('openIronChestBtn').addEventListener('click', () => openChest(40, 'Rare'));
 $('openGoldChestBtn').addEventListener('click', () => openChest(100, 'Epic'));
 $('openMythicChestBtn').addEventListener('click', () => openChest(250, 'Legendary'));
+
+// TEST-ONLY - SONRA SİL: bütün kataloqu çantaya ver (sandiq açmadan test üçün)
+function grantAllItemsForTest() {
+  try {
+    const all = (typeof getItemsByTier === 'function' ? ['Common', 'Rare', 'Epic', 'Legendary'].flatMap(t => getItemsByTier(t)) : []);
+    const catalog = all.length ? all : Object.values(WEAPON_PRESETS).concat(Object.values(ARMOR_PRESETS), Object.values(HELMET_PRESETS), Object.values(RING_PRESETS));
+    if (meta.maxSlots < 200) meta.maxSlots = 200;
+    catalog.forEach(def => {
+      if (!def || !def.id) return;
+      if (!meta.inventory.some(i => i.id === def.id)) meta.inventory.push({ id: def.id, count: 1, type: def.type });
+    });
+    saveMeta();
+  } catch (e) { console.warn('grantAllItemsForTest error:', e); }
+}
+try {
+  const tg = $('testGrantAllBtn');
+  if (tg && !tg._bound) { tg._bound = true; tg.addEventListener('click', grantAllItemsForTest); }
+} catch (e) {}
+
+// Uzun-basma (long-press) minimal etiket — popup deyil, yalnız mövcud ad/stat/tier
+(function initGearLongPress() {
+  if (typeof document === 'undefined') return;
+  let timer = null;
+  let tipEl = null;
+  function hideTip() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (tipEl) { tipEl.remove(); tipEl = null; }
+  }
+  function showTipFor(el, x, y) {
+    const txt = el.dataset ? el.dataset.gearTip : null;
+    if (!txt) return;
+    hideTip();
+    tipEl = document.createElement('div');
+    tipEl.className = 'gear-press-tip';
+    tipEl.textContent = txt;
+    tipEl.style.left = x + 'px';
+    tipEl.style.top = y + 'px';
+    document.body.appendChild(tipEl);
+  }
+  function bindEl(el) {
+    if (!el || el._lpBound) return;
+    el._lpBound = true;
+    el.addEventListener('touchstart', (ev) => {
+      hideTip();
+      const t = ev.touches && ev.touches[0];
+      const x = t ? t.clientX : 0;
+      const y = t ? t.clientY : 0;
+      timer = setTimeout(() => showTipFor(el, x, y), 500);
+    }, { passive: true });
+    ['touchend', 'touchcancel', 'touchmove'].forEach(evt => el.addEventListener(evt, hideTip, { passive: true }));
+    el.addEventListener('contextmenu', (ev) => { ev.preventDefault(); hideTip(); });
+  }
+  function bindAll() {
+    try {
+      document.querySelectorAll('.hero-gear-socket').forEach(bindEl);
+      document.querySelectorAll('.rpg-inv-slot:not(.empty):not(.locked-slot)').forEach(bindEl);
+    } catch (e) {}
+  }
+  document.addEventListener('pointerup', hideTip, { passive: true });
+  document.addEventListener('pointercancel', hideTip, { passive: true });
+  try { bindAll(); } catch (e) {}
+  try {
+    const origRender = renderHeroTab;
+    renderHeroTab = function () { const r = origRender.apply(this, arguments); try { bindAll(); } catch (e2) {} return r; };
+  } catch (e) {}
+})();
+
+// PC / Mobil görünüş keçidi (?view=pc|mobile, localStorage: kule_view)
+(function initViewModeToggle() {
+  if (typeof document === 'undefined') return;
+  function label() {
+    const btn = $('viewModeToggleBtn');
+    if (!btn) return;
+    const cur = document.documentElement.dataset.view || 'pc';
+    const span = btn.querySelector('span');
+    if (span) span.textContent = cur === 'mobile' ? 'Mobil' : 'PC';
+    btn.firstChild.textContent = cur === 'mobile' ? '📱 ' : '🖥️ ';
+  }
+  try {
+    const btn = $('viewModeToggleBtn');
+    if (btn && !btn._viewBound) {
+      btn._viewBound = true;
+      btn.addEventListener('click', () => {
+        const cur = document.documentElement.dataset.view || 'pc';
+        const nxt = cur === 'mobile' ? 'pc' : 'mobile';
+        document.documentElement.dataset.view = nxt;
+        try { localStorage.setItem('kule_view', nxt); } catch (e) {}
+        label();
+        try { if (typeof fit === 'function') fit(); } catch (e) {}
+        try { if (typeof renderHeroTab === 'function') renderHeroTab(); } catch (e) {}
+      });
+    }
+  } catch (e) {}
+  label();
+})();
 
 // =====================================================================
 // DƏMİRÇİ (FORGE / MERGE 3 -> 1) SİSTEMİ
@@ -4084,15 +4930,15 @@ function renderForgeTab() {
   grid.innerHTML = '';
 
   // Əgər seçilmiş əşya yoxdursa və ya artıq 3 ədəd deyilsə, avtomatik tap
-  if (!selectedForgeId || !meta.inventory.find(i => i.id === selectedForgeId && i.count >= 3)) {
-    const autoCand = meta.inventory.find(i => i.count >= 3 && FORGE_UPGRADES[i.id]);
-    selectedForgeId = autoCand ? autoCand.id : null;
+  if (!selectedForgeId || getInventoryItemCount(selectedForgeId) < 3) {
+    const autoCandId = Object.keys(FORGE_UPGRADES).find(id => getInventoryItemCount(id) >= 3);
+    selectedForgeId = autoCandId || null;
   }
 
   const btn = $('forgeActionBtn');
   const notice = $('forgeStatusNotice');
 
-  if (selectedForgeId && FORGE_UPGRADES[selectedForgeId]) {
+  if (selectedForgeId && FORGE_UPGRADES[selectedForgeId] && getInventoryItemCount(selectedForgeId) >= 3) {
     const srcDef = getItemDef(selectedForgeId);
     const resId = FORGE_UPGRADES[selectedForgeId];
     const resDef = getItemDef(resId);
@@ -4129,7 +4975,7 @@ function renderForgeTab() {
     $('forgeResultSlot').style.borderColor = 'var(--line)';
 
     btn.disabled = true;
-    notice.textContent = 'Dəmirçidə 3 eyni təchizatı birləşdirə bilərsiniz. Sağdakı çantadan 3x olan təchizata toxunun.';
+    notice.textContent = 'Dəmirçidə 3 eyni təchizatı birləşdirə bilərsiniz. Çantanızda 3 eyni əşya olduqda birləşdirə bilərsiniz.';
   }
 
   // Dəmirçi Çantası (Xanalar Sistemi - 30 baza, max 200)
@@ -4139,18 +4985,18 @@ function renderForgeTab() {
   items.forEach(item => {
     const def = getItemDef(item.id);
     if (!def) return;
-    const canForge = item.count >= 3 && FORGE_UPGRADES[item.id];
+    const count = getInventoryItemCount(item.id);
+    const canForge = count >= 3 && FORGE_UPGRADES[item.id];
     const isSelected = selectedForgeId === item.id;
 
     const slot = document.createElement('div');
     slot.className = `rpg-inv-slot tier-${def.tier.toLowerCase()} ${canForge ? 'forge-ready' : ''} ${isSelected ? 'equipped' : ''}`;
-    slot.title = `${def.name} (${def.tier}) - Miqdar: ${item.count}`;
+    slot.title = `${def.name} (${def.tier}) - Çantada ümumi: ${count} ədəd`;
     slot.innerHTML = `
       <span class="slot-tier-tag" style="color:${def.tier === 'Legendary' ? '#ffd700' : (def.tier === 'Epic' ? '#00b0ff' : (def.tier === 'Rare' ? '#00e676' : '#b0bec5'))}">${def.tier[0]}</span>
       <span class="slot-ico">${def.icon}</span>
       <span class="slot-title">${def.name}</span>
       <span class="slot-sub">${def.statText || ''}</span>
-      <span class="slot-qty">x${item.count}</span>
       ${canForge ? '<span class="slot-eq-badge" style="background:#00e676; color:#0c0910;">3x Hazır</span>' : ''}
     `;
 
@@ -4159,8 +5005,8 @@ function renderForgeTab() {
         selectedForgeId = item.id;
         renderForgeTab();
         try { SFX.init(); SFX.play('coin'); } catch (e) {}
-      } else if (item.count < 3) {
-        notice.innerHTML = `<span style="color:#ffb74d;">${def.name}</span> üçün 3 ədəd lazımdır (Hazırda: ${item.count}/3).`;
+      } else if (count < 3) {
+        notice.innerHTML = `<span style="color:#ffb74d;">${def.name}</span> üçün 3 ədəd lazımdır (Çantanızda: ${count}/3).`;
       } else {
         notice.textContent = `${def.name} artıq maksimum dərəcəyə çatıb və daha yüksələ bilməz.`;
       }
@@ -4199,20 +5045,28 @@ function renderForgeTab() {
 function executeForge() {
   if (!selectedForgeId || !FORGE_UPGRADES[selectedForgeId]) return;
   const targetId = FORGE_UPGRADES[selectedForgeId];
-  const cand = meta.inventory.find(i => i.id === selectedForgeId && i.count >= 3);
-  if (!cand) return;
+  if (getInventoryItemCount(selectedForgeId) < 3) return;
 
   const srcDef = getItemDef(selectedForgeId);
   const targetDef = getItemDef(targetId);
 
-  cand.count -= 3;
-  if (cand.count <= 0) {
-    meta.inventory = meta.inventory.filter(i => i.id !== selectedForgeId);
-  }
+  // 3 eyni əşyanı inventardan çıxarırıq
+  let removed = 0;
+  meta.inventory = meta.inventory.filter(i => {
+    if (i.id === selectedForgeId && removed < 3) {
+      removed++;
+      return false;
+    }
+    return true;
+  });
 
-  const existing = meta.inventory.find(i => i.id === targetId);
-  if (existing) existing.count += 1;
-  else meta.inventory.push({ id: targetId, count: 1, type: targetDef.type });
+  // 1 ədəd yüksəldilmiş əşyanı əlavə edirik
+  meta.inventory.push({ id: targetId, count: 1, type: targetDef.type });
+
+  // Əgər geyinilmiş silah/əşya əridilmişdisə, dərhal yeni əşyanı geyin
+  if (meta.equipped && meta.equipped[targetDef.type] === selectedForgeId) {
+    meta.equipped[targetDef.type] = targetId;
+  }
 
   selectedForgeId = null;
   saveMeta();
@@ -4234,12 +5088,12 @@ function renderHeroDoll() {
   ctx.clearRect(0, 0, cv.width, cv.height);
 
   const cx = cv.width / 2;
-  const cy = cv.height - 38;
+  const cy = cv.height - 34;
 
-  // Qızılı Sehrli Aura Fonu
-  const grad = ctx.createRadialGradient(cx, cy - 40, 10, cx, cy - 40, 85);
-  grad.addColorStop(0, 'rgba(242, 190, 92, 0.22)');
-  grad.addColorStop(0.7, 'rgba(184, 61, 71, 0.12)');
+  // Qızılı Sehrli Aura Fonu (İnteqrasiya Olunmuş)
+  const grad = ctx.createRadialGradient(cx, cy - 44, 12, cx, cy - 44, 90);
+  grad.addColorStop(0, 'rgba(242, 190, 92, 0.28)');
+  grad.addColorStop(0.65, 'rgba(184, 61, 71, 0.12)');
   grad.addColorStop(1, 'rgba(12, 9, 16, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, cv.width, cv.height);
@@ -4247,7 +5101,7 @@ function renderHeroDoll() {
   // Daş Piyestalın Kölgəsi
   ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
   ctx.beginPath();
-  ctx.ellipse(cx, cy + 12, 54, 16, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + 12, 54, 15, 0, 0, Math.PI * 2);
   ctx.fill();
 
   // Daş Piyestal (Gözəl Qədim Qala Dairəsi)
@@ -4255,16 +5109,16 @@ function renderHeroDoll() {
   ctx.strokeStyle = '#5c456f';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.ellipse(cx, cy + 5, 46, 14, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + 5, 46, 13, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = '#2e2142';
   ctx.beginPath();
-  ctx.ellipse(cx, cy + 1, 40, 10, 0, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy + 1, 40, 9, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Cəngavər Piksel Modeli
+  // Cəngavər Piksel Modeli (Böyüdülmüş Ölçü: sc = 2.9)
   if (typeof RG !== 'undefined' && RG.knight) {
     try {
       const a = Math.PI / 2; // Tam qarşıya baxır
@@ -4272,23 +5126,31 @@ function renderHeroDoll() {
       const spr = RG.knight(a, { m: 'idle', br });
       if (spr && spr.c) {
         ctx.imageSmoothingEnabled = false;
-        const sc = 2.5;
+        const sc = 2.9; // Böyüdülmüş Cəngavər Miqyası
         const w = (spr.c.width / HR) * sc;
         const h = (spr.c.height / HR) * sc;
         const dx = cx + (spr.ox * sc);
-        const dy = cy - 6 + (spr.oy * sc);
+        const dy = cy - 7 + (spr.oy * sc);
         ctx.drawImage(spr.c, Math.round(dx), Math.round(dy), Math.round(w), Math.round(h));
 
-        // Sol əlindəki məşəlin canlı alovu
+        // Sol əlindəki məşəlin canlı alovu (tier rəngi ilə)
         if (spr.th && typeof flameSpr !== 'undefined') {
           const fIdx = Math.floor(Date.now() / 120) % 3;
-          const fl = flameSpr[fIdx];
+          const fl = (typeof getTorchFlameSprite === 'function' ? getTorchFlameSprite(fIdx) : flameSpr[fIdx]);
           if (fl) {
             const fw = (fl.width / HR) * sc;
             const fh = (fl.height / HR) * sc;
             const fx = cx + (spr.th[0] * sc) - (fw / 2);
-            const fy = cy - 6 + (spr.th[1] * sc) - fh;
-            ctx.drawImage(fl, Math.round(fx), Math.round(fy), Math.round(fw), Math.round(fh));
+            const fy = cy - 7 + (spr.th[1] * sc) - fh;
+            try {
+              ctx.save();
+              ctx.shadowColor = (typeof getTorchFlameColor === 'function' ? getTorchFlameColor() : '#ff9d2e');
+              ctx.shadowBlur = 12;
+              ctx.drawImage(fl, Math.round(fx), Math.round(fy), Math.round(fw), Math.round(fh));
+              ctx.restore();
+            } catch (e) {
+              ctx.drawImage(fl, Math.round(fx), Math.round(fy), Math.round(fw), Math.round(fh));
+            }
           }
         }
       }
@@ -4317,47 +5179,217 @@ function startHeroDollLoop() {
 // =====================================================================
 // QƏHRƏMAN VƏ TƏCHİZAT (HERO TAB) RENDERİ
 // =====================================================================
+let isSwappingGear = false;
+
+function animateGearSwap(slotEl, socketEl, newDef, oldDef, onComplete) {
+  if (!slotEl || !socketEl) {
+    onComplete();
+    return;
+  }
+
+  const slotRect = slotEl.getBoundingClientRect();
+  const socketRect = socketEl.getBoundingClientRect();
+
+  if (slotRect.width === 0 || socketRect.width === 0) {
+    onComplete();
+    return;
+  }
+
+  // Token A: Çantadan qəhrəmanın yuvasına uçan yeni əşya
+  const tokenA = document.createElement('div');
+  tokenA.className = 'flying-equip-token';
+  tokenA.style.left = slotRect.left + 'px';
+  tokenA.style.top = slotRect.top + 'px';
+  tokenA.style.width = slotRect.width + 'px';
+  tokenA.style.height = slotRect.height + 'px';
+  tokenA.style.background = '#1a1028';
+  tokenA.style.border = '2px solid ' + (newDef && newDef.tier === 'Legendary' ? '#ffd700' : (newDef && newDef.tier === 'Epic' ? '#00b0ff' : '#00e676'));
+  tokenA.innerHTML = `
+    <span style="font-size:26px; line-height:1;">${newDef ? newDef.icon : '⚔️'}</span>
+    <span style="font-size:10px; font-weight:800; color:#fff; text-shadow:0 1px 3px #000; white-space:nowrap;">${newDef ? newDef.name : ''}</span>
+  `;
+
+  // Token B: Qəhrəmanın yuvasından çantaya qayıdan köhnə əşya
+  const tokenB = document.createElement('div');
+  tokenB.className = 'flying-equip-token';
+  tokenB.style.left = socketRect.left + 'px';
+  tokenB.style.top = socketRect.top + 'px';
+  tokenB.style.width = socketRect.width + 'px';
+  tokenB.style.height = socketRect.height + 'px';
+  tokenB.style.background = '#130d1d';
+  tokenB.style.border = '2px solid var(--steel)';
+  tokenB.innerHTML = `
+    <span style="font-size:24px; line-height:1;">${oldDef ? oldDef.icon : '🛡️'}</span>
+    <span style="font-size:10px; font-weight:700; color:var(--steel); text-shadow:0 1px 3px #000; white-space:nowrap;">${oldDef ? oldDef.name : ''}</span>
+  `;
+
+  document.body.appendChild(tokenA);
+  document.body.appendChild(tokenB);
+
+  requestAnimationFrame(() => {
+    const dxA = (socketRect.left + socketRect.width / 2) - (slotRect.left + slotRect.width / 2);
+    const dyA = (socketRect.top + socketRect.height / 2) - (slotRect.top + slotRect.height / 2);
+
+    const dxB = (slotRect.left + slotRect.width / 2) - (socketRect.left + socketRect.width / 2);
+    const dyB = (slotRect.top + slotRect.height / 2) - (socketRect.top + socketRect.height / 2);
+
+    tokenA.style.transform = `translate(${dxA}px, ${dyA}px) scale(1.15)`;
+    tokenB.style.transform = `translate(${dxB}px, ${dyB}px) scale(0.92)`;
+    tokenB.style.opacity = '0.85';
+  });
+
+  setTimeout(() => {
+    tokenA.remove();
+    tokenB.remove();
+    onComplete();
+  }, 360);
+}
+
+function equipGearFromBag(itemIndex, slotEl) {
+  if (isSwappingGear) return;
+  const item = meta.inventory[itemIndex];
+  if (!item) return;
+
+  const type = item.type; // 'weapon','armor','helmet','ring','necklace','gloves','boots','belt','cloak','torch'
+  const oldItemId = meta.equipped[type];
+  const newItemId = item.id;
+
+  const oldDef = getItemDef(oldItemId);
+  const newDef = getItemDef(newItemId);
+
+  const SOCKET_MAP = { weapon: 'dollSocketWeapon', armor: 'dollSocketArmor', helmet: 'dollSocketHelmet', ring: 'dollSocketRing', necklace: 'dollSocketNecklace', gloves: 'dollSocketGloves', boots: 'dollSocketBoots', belt: 'dollSocketBelt', cloak: 'dollSocketCloak', torch: 'dollSocketTorch' };
+  const socketId = SOCKET_MAP[type] || 'dollSocketRing';
+  const socketEl = $(socketId);
+
+  isSwappingGear = true;
+
+  animateGearSwap(slotEl, socketEl, newDef, oldDef, () => {
+    // Əşyaların yerini dəyişirik:
+    // Seçilən əşya qəhrəmanın əyninə gedir, əynindəki əvvəlki əşya isə çantanın həmin xanasına qayıdır
+    meta.equipped[type] = newItemId;
+    meta.inventory[itemIndex] = {
+      id: oldItemId,
+      count: 1,
+      type: oldDef ? oldDef.type : type
+    };
+
+    if (typeof RG !== 'undefined' && RG.cache) RG.cache.clear();
+    saveMeta();
+    try { SFX.init(); SFX.play('land'); } catch (e) {}
+
+    renderHeroTab();
+
+    // Qəhrəman yuvasında parlaq zərbə / dəyişiklik effekti
+    const freshSocketEl = $(socketId);
+    if (freshSocketEl) {
+      freshSocketEl.classList.remove('equip-swap-pulse');
+      void freshSocketEl.offsetWidth;
+      freshSocketEl.classList.add('equip-swap-pulse');
+
+      // Üzərində statistik fərq qabarcığı
+      if (newDef && newDef.statText) {
+        const bubble = document.createElement('div');
+        bubble.className = 'equip-stat-bubble';
+        bubble.textContent = newDef.statText;
+        freshSocketEl.appendChild(bubble);
+        setTimeout(() => bubble.remove(), 900);
+      }
+    }
+
+    // Çantada yeni yerləşən əşya xanasında sıçrayış effekti
+    const invGrid = $('inventoryGridContainer');
+    if (invGrid && invGrid.children[itemIndex]) {
+      const swappedSlot = invGrid.children[itemIndex];
+      swappedSlot.classList.add('equip-slot-pop');
+    }
+
+    // Döyüş gücü (CP) sıçrayışı
+    const cpEl = $('heroCombatPowerText');
+    if (cpEl) {
+      cpEl.classList.remove('cp-bump');
+      void cpEl.offsetWidth;
+      cpEl.classList.add('cp-bump');
+    }
+
+    isSwappingGear = false;
+  });
+}
+
 function renderHeroTab() {
-  const curWp = getEquippedWeapon();
-  const curArm = ARMOR_PRESETS[meta.equipped.armor] || ARMOR_PRESETS.leather_armor;
-  const curHlm = HELMET_PRESETS[meta.equipped.helmet] || HELMET_PRESETS.iron_helm;
-  const curRng = RING_PRESETS[meta.equipped.ring] || RING_PRESETS.bronze_ring;
+  const curWp = getEquippedDef('weapon', 'broad_sword');
+  const curArm = getEquippedDef('armor', 'leather_armor');
+  const curHlm = getEquippedDef('helmet', 'iron_helm');
+  const curRng = getEquippedDef('ring', 'bronze_ring');
+  const curNck = getEquippedDef('necklace', 'leather_necklace');
+  const curGlv = getEquippedDef('gloves', 'cloth_gloves');
+  const curBts = getEquippedDef('boots', 'cloth_boots');
+  const curBlt = getEquippedDef('belt', 'cloth_belt');
+  const curClk = getEquippedDef('cloak', 'cloth_cloak');
+  const curTrc = getEquippedDef('torch', 'torch_common');
 
-  // Cəngavərin Ətrafındakı 4 Təchizat Yuvası
-  if ($('slotIcoWeapon')) $('slotIcoWeapon').textContent = curWp.icon;
-  if ($('slotNameWeapon')) $('slotNameWeapon').textContent = curWp.name;
-  if ($('slotStatWeapon')) $('slotStatWeapon').textContent = curWp.statText;
+  // Cəngavərin Ətrafındakı 10 Təchizat Yuvası (Kompakt A: ikon + tier hərfi, ad/stat uzun-basmada)
+  function updateSocketView(socketId, icoId, nameId, statId, def) {
+    if (!def) return;
+    if ($(icoId)) $(icoId).textContent = def.icon;
+    if ($(nameId)) $(nameId).textContent = def.name;
+    if ($(statId)) $(statId).textContent = def.statText;
+    const sEl = $(socketId);
+    if (sEl) {
+      const tierColor = def.tier === 'Legendary' ? '#ffd700' : (def.tier === 'Epic' ? '#00b0ff' : (def.tier === 'Rare' ? '#00e676' : '#78909c'));
+      sEl.style.borderColor = tierColor;
+      sEl.style.borderBottomColor = tierColor;
+      let tag = sEl.querySelector('.socket-tier-tag');
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'socket-tier-tag';
+        sEl.appendChild(tag);
+      }
+      tag.textContent = (def.tier || 'C')[0];
+      tag.style.color = tierColor;
+      // Uzun-basma etiketi üçün məlumat (popup deyil — yalnız mövcud ad/stat/tier)
+      sEl.dataset.gearTip = def.name + ' · ' + (def.statText || '') + ' (' + def.tier + ')';
+      sEl.setAttribute('title', sEl.dataset.gearTip);
+    }
+  }
 
-  if ($('slotIcoHelmet')) $('slotIcoHelmet').textContent = curHlm.icon;
-  if ($('slotNameHelmet')) $('slotNameHelmet').textContent = curHlm.name;
-  if ($('slotStatHelmet')) $('slotStatHelmet').textContent = curHlm.statText;
+  updateSocketView('dollSocketWeapon', 'slotIcoWeapon', 'slotNameWeapon', 'slotStatWeapon', curWp);
+  updateSocketView('dollSocketHelmet', 'slotIcoHelmet', 'slotNameHelmet', 'slotStatHelmet', curHlm);
+  updateSocketView('dollSocketGloves', 'slotIcoGloves', 'slotNameGloves', 'slotStatGloves', curGlv);
+  updateSocketView('dollSocketBoots', 'slotIcoBoots', 'slotNameBoots', 'slotStatBoots', curBts);
+  updateSocketView('dollSocketTorch', 'slotIcoTorch', 'slotNameTorch', 'slotStatTorch', curTrc);
+  updateSocketView('dollSocketArmor', 'slotIcoArmor', 'slotNameArmor', 'slotStatArmor', curArm);
+  updateSocketView('dollSocketRing', 'slotIcoRing', 'slotNameRing', 'slotStatRing', curRng);
+  updateSocketView('dollSocketNecklace', 'slotIcoNecklace', 'slotNameNecklace', 'slotStatNecklace', curNck);
+  updateSocketView('dollSocketBelt', 'slotIcoBelt', 'slotNameBelt', 'slotStatBelt', curBlt);
+  updateSocketView('dollSocketCloak', 'slotIcoCloak', 'slotNameCloak', 'slotStatCloak', curClk);
 
-  if ($('slotIcoArmor')) $('slotIcoArmor').textContent = curArm.icon;
-  if ($('slotNameArmor')) $('slotNameArmor').textContent = curArm.name;
-  if ($('slotStatArmor')) $('slotStatArmor').textContent = curArm.statText;
-
-  if ($('slotIcoRing')) $('slotIcoRing').textContent = curRng.icon;
-  if ($('slotNameRing')) $('slotNameRing').textContent = curRng.name;
-  if ($('slotStatRing')) $('slotStatRing').textContent = curRng.statText;
-
-  // Hesablanmış Ümumi Statistikalar
-  const totalAtk = 2 + (curWp.bonusAtk || 0) + (meta.talents.atk || 0);
-  const totalHp = 100 + (curArm.bonusHp || 0) + (meta.talents.hp || 0) * 15;
-  const totalCrit = 5 + (meta.talents.critChance || 0) * 1.5;
-  const totalDef = (curHlm.bonusDef || 0) + (meta.talents.armor || 0);
-  const cpVal = (totalAtk * 4 + Math.round(totalHp * 0.3) + totalDef * 6) + ' CP';
+  // Hesablanmış Ümumi Statistikalar (10 slot)
+  const totalAtk = 2 + (curWp.bonusAtk || 0) + (curTrc.bonusAtk || 0) + (meta.talents.atk || 0);
+  const totalHp = 100 + (curArm.bonusHp || 0) + (curBlt.bonusHp || 0) + (meta.talents.hp || 0) * 15;
+  const totalCrit = 5 + (curGlv.bonusCrit || 0) + (meta.talents.critChance || 0) * 1.5;
+  const totalDef = (curHlm.bonusDef || 0) + (curBlt.bonusDef || 0) + (meta.talents.armor || 0);
+  const totalLifesteal = (curNck.lifesteal || 0) + (meta.talents.lifesteal || 0);
+  const totalEvasion = (curClk.evasion || 0);
+  const totalGoldBonus = (curRng.goldBonus || 0) + (curTrc.goldBonus || 0);
+  const totalSoldierHp = (curBts.bonusSoldierHp || 0);
+  const totalMove = (curBts.bonusMove || 0);
+  const cpVal = (totalAtk * 4 + Math.round(totalHp * 0.3) + totalDef * 6 + totalCrit * 2 + totalLifesteal * 5 + totalEvasion * 4 + Math.round(totalGoldBonus * 0.5)) + ' CP';
 
   if ($('statTotalAtk')) $('statTotalAtk').textContent = '+' + totalAtk;
   if ($('statTotalHp')) $('statTotalHp').textContent = totalHp;
   if ($('statTotalCrit')) $('statTotalCrit').textContent = totalCrit + '%';
   if ($('statTotalDef')) $('statTotalDef').textContent = totalDef;
+  if ($('statTotalLifesteal')) $('statTotalLifesteal').textContent = totalLifesteal + '%';
+  if ($('statTotalEvasion')) $('statTotalEvasion').textContent = totalEvasion + '%';
+  if ($('statTotalGold')) $('statTotalGold').textContent = '+' + totalGoldBonus + '%';
+  if ($('statTotalSoldierHp')) $('statTotalSoldierHp').textContent = '+' + totalSoldierHp;
   if ($('heroCombatPowerText')) $('heroCombatPowerText').textContent = '⚔️ ' + cpVal;
   if ($('combatPowerText')) $('combatPowerText').textContent = cpVal;
 
   // Cəngavərin Canlı Vizual Modeli
   renderHeroDoll();
 
-  // Sağ Tərəf: RPG Qənimət Çantası (30 baza, 17 kristalla +10, max 200)
+  // Sağ Tərəf: RPG Qənimət Çantası (Yalnız geyinilməmiş əşyalar göstərilir)
   const invGrid = $('inventoryGridContainer');
   if (!invGrid) return;
   invGrid.innerHTML = '';
@@ -4366,28 +5398,23 @@ function renderHeroTab() {
   const items = meta.inventory || [];
   if ($('heroBagCountText')) $('heroBagCountText').textContent = `${items.length} / ${TOTAL_SLOTS} Xana`;
 
-  items.forEach(item => {
+  items.forEach((item, index) => {
     const def = getItemDef(item.id);
     if (!def) return;
-    const isEquipped = meta.equipped[item.type] === item.id;
 
     const slot = document.createElement('div');
-    slot.className = `rpg-inv-slot tier-${def.tier.toLowerCase()} ${isEquipped ? 'equipped' : ''}`;
+    slot.className = `rpg-inv-slot tier-${def.tier.toLowerCase()}`;
     slot.title = `${def.name} (${def.tier}) - ${def.statText} · Toxunaraq geyin`;
+    slot.dataset.gearTip = `${def.name} · ${def.statText || ''} (${def.tier})`;
     slot.innerHTML = `
       <span class="slot-tier-tag" style="color:${def.tier === 'Legendary' ? '#ffd700' : (def.tier === 'Epic' ? '#00b0ff' : (def.tier === 'Rare' ? '#00e676' : '#b0bec5'))}">${def.tier[0]}</span>
       <span class="slot-ico">${def.icon}</span>
       <span class="slot-title">${def.name}</span>
       <span class="slot-sub">${def.statText || ''}</span>
-      <span class="slot-qty">x${item.count}</span>
-      ${isEquipped ? '<span class="slot-eq-badge">✓ GEYİNİLİB</span>' : ''}
     `;
 
     slot.addEventListener('click', () => {
-      meta.equipped[item.type] = item.id;
-      if (typeof RG !== 'undefined' && RG.cache) RG.cache.clear();
-      saveMeta();
-      try { SFX.init(); SFX.play('land'); } catch (e) {}
+      equipGearFromBag(index, slot);
     });
 
     invGrid.appendChild(slot);
@@ -4477,16 +5504,25 @@ function renderMenu() {
 startHeroDollLoop();
 
 // RAIDƏ BAŞLAMAQ VƏ STATLARIN TƏTBİQİ
-function applyMetaToGame() {
-  const curWp = getEquippedWeapon();
-  const curArm = ARMOR_PRESETS[meta.equipped.armor] || ARMOR_PRESETS.leather_armor;
-  const curHlm = HELMET_PRESETS[meta.equipped.helmet] || HELMET_PRESETS.iron_helm;
+function gearGoldBonusPct() {
+  const r = getItemDef(meta.equipped ? meta.equipped.ring : null);
+  const t = getItemDef(meta.equipped ? meta.equipped.torch : null);
+  return (r && r.goldBonus ? r.goldBonus : 0) + (t && t.goldBonus ? t.goldBonus : 0);
+}
 
-  SOL.damage = 2 + (curWp.bonusAtk || 0) + (meta.talents.atk || 0);
-  TW.hp = CONFIG.tower.hp + (curArm.bonusHp || 0) + (meta.talents.hp || 0) * 15;
-  SOL.hp = CONFIG.soldier.hp + (meta.talents.soldierHp || 0) * 10;
+function applyMetaToGame() {
+  const curWp = getEquippedDef('weapon', 'broad_sword');
+  const curArm = getEquippedDef('armor', 'leather_armor');
+  const curHlm = getEquippedDef('helmet', 'iron_helm');
+  const curBlt = getEquippedDef('belt', 'cloth_belt');
+  const curBts = getEquippedDef('boots', 'cloth_boots');
+  const curTrc = getEquippedDef('torch', 'torch_common');
+
+  SOL.damage = 2 + (curWp.bonusAtk || 0) + (curTrc.bonusAtk || 0) + (meta.talents.atk || 0);
+  TW.hp = CONFIG.tower.hp + (curArm.bonusHp || 0) + (curBlt.bonusHp || 0) + (meta.talents.hp || 0) * 15;
+  SOL.hp = CONFIG.soldier.hp + (meta.talents.soldierHp || 0) * 10 + (curBts.bonusSoldierHp || 0);
   CF.range = CONFIG.crossbow.range + (meta.talents.range || 0) * 1.5;
-  SOL.speed = CONFIG.soldier.speed * (1 + (meta.talents.moveSpeed || 0) * 0.04);
+  SOL.speed = CONFIG.soldier.speed * (1 + (meta.talents.moveSpeed || 0) * 0.04 + (curBts.bonusMove || 0));
 }
 
 /* =====================================================================
@@ -4778,7 +5814,7 @@ $('toggleRangeBtn').addEventListener('click', e => {
 // QƏLƏBƏ HADİSƏSİ (10 DALĞA TAMAMLANDI)
 function showVictory() {
   const s = state;
-  const talentGoldMult = 1 + ((meta.talents.goldBonus || 0) * 0.05) + ((state.goldBonusMult || 1) - 1);
+  const talentGoldMult = 1 + ((meta.talents.goldBonus || 0) * 0.05) + ((typeof gearGoldBonusPct === 'function' ? gearGoldBonusPct() : 0) / 100) + ((state.goldBonusMult || 1) - 1);
   const earnedGold = Math.max(50, Math.round((s.goldEarned || 0) * talentGoldMult + (s.kills * 2.5) + 200));
   const earnedGems = (s.gemsEarned || 0) + 30; // Qələbə bonusu 30 kristal!
 
@@ -4805,7 +5841,7 @@ function showVictory() {
 // RAID OVER HADİSƏSİ
 function showOver() {
   const s = state;
-  const talentGoldMult = 1 + ((meta.talents.goldBonus || 0) * 0.05) + ((state.goldBonusMult || 1) - 1);
+  const talentGoldMult = 1 + ((meta.talents.goldBonus || 0) * 0.05) + ((typeof gearGoldBonusPct === 'function' ? gearGoldBonusPct() : 0) / 100) + ((state.goldBonusMult || 1) - 1);
   const earnedGold = Math.max(8, Math.round((s.goldEarned || 0) * talentGoldMult + (s.kills * 1.5)));
   const earnedGems = s.gemsEarned || 0;
 
